@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Online Counter Arena</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">OC</div>
+          <div class="title">
+            <div class="name">Online Counter Arena</div>
+            <div class="sub">Coin kap, sayacı artır. Her maç yeni harita.</div>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div class="pill" id="connPill">Bağlanıyor…</div>
+          <div class="pill">Oda: <span id="roomId">-</span></div>
+          <button id="restartBtn" class="btn" title="Yeni harita ile yeniden başlat">Yeni maç</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="left">
+          <div class="panel">
+            <div class="panelTitle">Skor</div>
+            <div id="scoreboard" class="scoreboard"></div>
+            <div class="hint">
+              <div><b>Kontrol</b>: WASD / Ok tuşları</div>
+              <div><b>Hedef</b>: Coin’lere bas → +1</div>
+              <div class="small">Maç otomatik başlar (en az 2 oyuncu).</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="right">
+          <div class="canvasWrap">
+            <canvas id="game" width="960" height="624"></canvas>
+            <div class="overlay" id="overlay">
+              <div class="overlayCard">
+                <div class="overlayTitle" id="overlayTitle">Eşleşme bekleniyor</div>
+                <div class="overlayText" id="overlayText">En az 2 oyuncu gelince maç başlayacak.</div>
+                <div class="overlayText small">Bu sayfayı başka bir sekmede açıp ikinci oyuncu olabilirsin.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>İpucu: Aynı PC’de test için 2 sekme aç.</span>
+        <span class="sep">•</span>
+        <span>LAN’da oynamak için IP ile aç: <code>http://PC-IP:3000</code></span>
+      </footer>
+    </div>
+
+    <script src="/client.js" type="module"></script>
+  </body>
+</html>
+
